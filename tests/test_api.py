@@ -66,6 +66,16 @@ def test_question_history_clear_and_no_model_artifact_exposure(client):
 def test_whitespace_question_is_rejected(client):
     assert client.post("/api/ask", json={"question": "   "}).status_code == 422
 
+def test_pdf_evidence_opens_manifest_document(client):
+    client.app.state.orchestrator.knowledge.graph = None
+    result = client.post("/api/ask", json={"question": "HbA1c là gì?"}).json()
+    evidence = result["evidence"][0]
+    response = client.get(evidence["url"])
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/pdf"
+    assert response.content.startswith(b"%PDF-")
+    assert client.get("/api/knowledge/documents/unknown").status_code == 404
+
 def test_missing_model_returns_actionable_503(tmp_path, monkeypatch):
     import diabetes_demo.agents as agents
     monkeypatch.setattr(agents, "ML", tmp_path / "missing")

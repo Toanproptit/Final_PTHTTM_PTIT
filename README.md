@@ -1,5 +1,8 @@
 # Diabetes Agent Lab
 
+Nguồn RAG hiện dùng 5 PDF trong `knowledge_base/pdf/`, có số trang trong evidence.
+Xem [hướng dẫn KB PDF](knowledge_base/README.md) để cập nhật nguồn và nhập lại Neo4j.
+
 ## Kiến trúc v3: LangGraph + LangChain + MySQL + Neo4j
 
 Phiên bản hiện tại dùng **LangGraph** để biên dịch state graph của luồng dự đoán. `OrchestratorAgent` giữ `AgentState`, ghi lý do routing và graph chọn/bỏ qua agent theo trạng thái đầu vào:
