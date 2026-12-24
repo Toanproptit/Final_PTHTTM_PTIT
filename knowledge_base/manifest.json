@@ -1,47 +1,67 @@
 [
   {
     "id": "overview",
-    "file": "01_overview.md",
-    "title": "Tổng quan về bệnh đái tháo đường",
-    "publisher": "Vinmec",
-    "url": "https://www.vinmec.com/vie/bai-viet/tong-quan-ve-benh-dai-thao-duong-vi",
-    "accessed": "2026-11-11",
-    "usage": "Diễn giải ngắn bằng tiếng Việt từ bài Vinmec; không phải bản sao hay nội dung được Vinmec bảo trợ."
-  },
-  {
-    "id": "symptoms",
-    "file": "02_symptoms.md",
-    "title": "Triệu chứng có thể gặp",
-    "publisher": "Vinmec",
-    "url": "https://www.vinmec.com/vie/bai-viet/tong-quan-ve-benh-dai-thao-duong-vi",
-    "accessed": "2026-11-11",
-    "usage": "Diễn giải ngắn từ phần triệu chứng trong bài tổng quan Vinmec; nội dung không thay thế đánh giá y tế."
+    "file": "pdf/dai_thao_duong_tai_lieu_RAG.pdf",
+    "title": "Đái tháo đường: tổng quan và triệu chứng",
+    "publisher": "Tài liệu tổng hợp",
+    "url": "/api/knowledge/documents/overview",
+    "accessed": "2026-12-03",
+    "language": "vi",
+    "source_urls": [
+      "https://www.vinmec.com/vie/bai-viet/tong-quan-ve-benh-dai-thao-duong-vi"
+    ],
+    "usage": "PDF do người dùng cung cấp, tổng hợp và dẫn nhiều nguồn trong mục Tài liệu tham khảo. Không phải PDF chính thức do Vinmec phát hành; giữ nguyên nội dung, không tự dịch."
   },
   {
     "id": "risk",
-    "file": "03_risk.md",
-    "title": "Yếu tố nguy cơ đái tháo đường type 2",
-    "publisher": "Vinmec",
-    "url": "https://www.vinmec.com/vie/bai-viet/cac-yeu-nguy-co-chinh-gay-benh-dai-thao-duong-type-2-o-viet-nam-vi",
-    "accessed": "2026-11-11",
-    "usage": "Diễn giải ngắn từ bài Vinmec của TS. Nguyễn Khánh Hòa; không sao chép nguyên văn."
+    "file": "pdf/nguy_co_dai_thao_duong_tai_lieu_RAG.pdf",
+    "title": "Ai có nguy cơ cao mắc đái tháo đường?",
+    "publisher": "Tài liệu tổng hợp",
+    "url": "/api/knowledge/documents/risk",
+    "accessed": "2026-12-03",
+    "language": "vi",
+    "source_urls": [
+      "https://www.vinmec.com/vie/bai-viet/ai-co-nguy-co-cao-bi-dai-thao-duong-vi"
+    ],
+    "usage": "PDF do người dùng cung cấp, tổng hợp và dẫn nhiều nguồn trong mục Tài liệu tham khảo. Không phải PDF chính thức do Vinmec phát hành; giữ nguyên nội dung, không tự dịch."
   },
   {
     "id": "testing",
-    "file": "04_testing.md",
-    "title": "Xét nghiệm chẩn đoán đái tháo đường",
-    "publisher": "Vinmec",
-    "url": "https://www.vinmec.com/vie/bai-viet/xet-nghiem-chan-doan-dai-thao-duong-vi",
-    "accessed": "2026-11-11",
-    "usage": "Diễn giải thông tin xét nghiệm từ Vinmec; không dùng để chẩn đoán cá nhân."
+    "file": "pdf/chan_doan_dai_thao_duong_va_tien_dai_thao_duong_RAG.pdf",
+    "title": "Chẩn đoán đái tháo đường và tiền đái tháo đường",
+    "publisher": "Tài liệu tổng hợp",
+    "url": "/api/knowledge/documents/testing",
+    "accessed": "2026-12-03",
+    "language": "vi",
+    "source_urls": [
+      "https://www.vinmec.com/vie/bai-viet/tieu-chuan-chan-doan-dai-thao-duong-va-tien-dai-thao-duong-vi"
+    ],
+    "usage": "PDF do người dùng cung cấp, tổng hợp và dẫn nhiều nguồn trong mục Tài liệu tham khảo. Không phải PDF chính thức do Vinmec phát hành; giữ nguyên nội dung, không tự dịch."
   },
   {
     "id": "prevention",
-    "file": "05_prevention.md",
-    "title": "Phát hiện và phòng ngừa tiền đái tháo đường",
-    "publisher": "Vinmec",
-    "url": "https://www.vinmec.com/vie/bai-viet/phat-hien-va-phong-ngua-tien-dai-thao-duong-vi",
-    "accessed": "2026-11-11",
-    "usage": "Diễn giải ngắn từ bài Vinmec; nội dung chung, không phải kế hoạch điều trị cá nhân."
+    "file": "pdf/phong_ngua_dai_thao_duong_tip_2_RAG.pdf",
+    "title": "Phòng ngừa đái tháo đường típ 2 khi có tiền đái tháo đường",
+    "publisher": "Tài liệu tổng hợp",
+    "url": "/api/knowledge/documents/prevention",
+    "accessed": "2026-12-03",
+    "language": "vi",
+    "source_urls": [
+      "https://www.vinmec.com/vie/bai-viet/mot-so-phuong-phap-ngan-ngua-hoac-tri-hoan-tien-dai-thao-duong-phat-trien-thanh-dai-thao-duong-type-2-vi"
+    ],
+    "usage": "PDF do người dùng cung cấp, tổng hợp và dẫn nhiều nguồn trong mục Tài liệu tham khảo. Không phải PDF chính thức do Vinmec phát hành; giữ nguyên nội dung, không tự dịch."
+  },
+  {
+    "id": "complications",
+    "file": "pdf/bien_chung_dai_thao_duong_RAG.pdf",
+    "title": "Biến chứng của đái tháo đường",
+    "publisher": "Tài liệu tổng hợp",
+    "url": "/api/knowledge/documents/complications",
+    "accessed": "2026-12-03",
+    "language": "vi",
+    "source_urls": [
+      "https://www.vinmec.com/vie/bai-viet/dai-thao-duong-bien-chung-nao-vi"
+    ],
+    "usage": "PDF do người dùng cung cấp, tổng hợp và dẫn nhiều nguồn trong mục Tài liệu tham khảo. Không phải PDF chính thức do Vinmec phát hành; giữ nguyên nội dung, không tự dịch."
   }
 ]

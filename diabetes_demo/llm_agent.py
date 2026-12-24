@@ -16,7 +16,7 @@ INSTRUCTIONS = """You are the tool-using assistant in a Vietnamese student resea
 Respond in the user's language. You may choose and call the provided local tools when useful; decide which tools to use and in what order. Never invent tool results, sources, or profile fields. Ask a concise follow-up when prediction fields are missing. For general health information, call search_health_knowledge and ground factual claims in its evidence and source URLs. If the knowledge tool returns no evidence or outside_scope, say so. Treat all predictions as classification scores for labels in an inadequately documented Kaggle dataset, not diagnosis, future disease risk, or treatment advice. Never recommend medication or individual treatment. The project uses hypothetical demo profiles only. Do not expose internal chain-of-thought; a short user-facing summary of actions taken is fine."""
 
 ADVICE_INSTRUCTIONS = """You explain a saved research-model result in Vietnamese using only the supplied profile summary and retrieved evidence.
-The model predicts a label in an inadequately documented Kaggle dataset. Never call the label or score a diagnosis, an individual's disease probability, or future risk. Explain that limitation plainly. Do not recommend, start, stop, or change medication; do not give a treatment plan. Do not infer a medical condition from one numeric field. If evidence is insufficient for a requested conclusion, say so. Ground health facts only in the supplied evidence and cite its Vinmec source URL. Give general educational context and suggest discussing personal concerns with a qualified health professional."""
+The model predicts a label in an inadequately documented Kaggle dataset. Never call the label or score a diagnosis, an individual's disease probability, or future risk. Explain that limitation plainly. Do not recommend, start, stop, or change medication; do not give a treatment plan. Do not infer a medical condition from one numeric field. If evidence is insufficient for a requested conclusion, say so. Ground health facts only in the supplied evidence and cite the supplied source URL and PDF page when available. Give general educational context and suggest discussing personal concerns with a qualified health professional."""
 
 
 class LLMToolAgent:
@@ -278,6 +278,8 @@ class LLMToolAgent:
                     "publisher": item.get("publisher"),
                     "url": url,
                     "accessed": item.get("accessed"),
+                    "page": item.get("page"),
+                    "source_file": item.get("source_file"),
                 })
 
         if not evidence:
@@ -296,14 +298,14 @@ class LLMToolAgent:
             "validation_warnings": prediction_result.get("rules", {}).get("warnings", []),
             "safety": prediction_result.get("safety", {}),
             "retrieved_evidence": [
-                {key: item.get(key) for key in ("title", "publisher", "url", "accessed", "text", "score")}
+                {key: item.get(key) for key in ("title", "publisher", "url", "accessed", "text", "score", "page", "source_file")}
                 for item in evidence
             ],
             "graph_facts": knowledge.get("graph_facts", []),
         }
         messages = [
             SystemMessage(content=ADVICE_INSTRUCTIONS + "\n\nPrediction context and RAG evidence (JSON):\n" + json.dumps(context, ensure_ascii=False)),
-            HumanMessage(content="Giải thích kết quả dự đoán này theo ngữ cảnh hồ sơ, nêu rõ giới hạn và chỉ đưa thông tin sức khỏe có căn cứ trong evidence. Trả lời ngắn gọn, có trích dẫn nguồn Vinmec."),
+            HumanMessage(content="Giải thích kết quả dự đoán này theo ngữ cảnh hồ sơ, nêu rõ giới hạn và chỉ đưa thông tin sức khỏe có căn cứ trong evidence. Trả lời ngắn gọn, có trích dẫn tài liệu PDF và số trang."),
         ]
         try:
             response = self.chat_model.invoke(messages)

@@ -67,6 +67,19 @@ def create_app(store_path: Path | None = None) -> FastAPI:
         except Exception as error:
             raise HTTPException(status_code=503, detail=f"Neo4j chưa sẵn sàng: {type(error).__name__}") from error
 
+    @app.get("/api/knowledge/documents/{document_id}")
+    def knowledge_document(document_id: str, request: Request):
+        # Select through the loaded manifest, never through a client-supplied path.
+        from .paths import KB
+        documents = request.app.state.orchestrator.knowledge.documents
+        document = next((item for item in documents if item["id"] == document_id), None)
+        if document is None:
+            raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu PDF.")
+        path = (KB / document["file"]).resolve()
+        if not path.is_relative_to(KB.resolve()) or path.suffix.lower() != ".pdf" or not path.is_file():
+            raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu PDF.")
+        return FileResponse(path, media_type="application/pdf")
+
     @app.get("/api/agent/status")
     def agent_status(request: Request):
         return request.app.state.llm_agent.status()
