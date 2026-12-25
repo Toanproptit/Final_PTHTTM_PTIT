@@ -5,7 +5,7 @@ File này được tạo bởi `python scripts/export_report.py`. Không chỉnh
 ## Phân loại dataset Kaggle
 
 Nguồn: ziya07/diabetes-clinical-dataset100k-rows. SHA-256 CSV: `608a44d5619cd7ce7fdf97f6e8d3f754d1d0de72d7ff073122aa5654e1db7da8`.
-Artifact UTC: 2026-11-02T17:06:08.047610+00:00; seed 42.
+Artifact UTC: 2026-12-25T03:42:09.314840+00:00; seed 42.
 
 100,000 dòng gốc → 96,146 dòng theo 8 X + y; bỏ 3,854 dòng trùng; 91 nhóm X có nhãn mâu thuẫn được giữ cùng tập.
 
@@ -15,17 +15,25 @@ Artifact UTC: 2026-11-02T17:06:08.047610+00:00; seed 42.
 | validation | 19229 | 1696 | 17533 |
 | test | 19229 | 1696 | 17533 |
 
-MLP `15 -> 16 ReLU Dropout(0.1) -> 8 ReLU -> 1 logit`; best epoch 78/90; batch 512; threshold 0.5.
+Batch 512, ngưỡng phân loại 0.5.
+
+- MLP: `15 -> 16 ReLU Dropout(0.1) -> 8 ReLU -> 1 logit`, checkpoint epoch 78/90.
+- Tabular ResNet: `Projection -> two residual blocks, width 32 -> 1 logit`, checkpoint epoch 23/35.
+- FT-Transformer: `Feature tokens and CLS -> two attention blocks, width 16 -> 1 logit`, checkpoint epoch 33/45.
 
 | Mô hình | Accuracy | Precision | Recall | F1 | ROC-AUC | AP | Brier |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | MLP | 97.01% | 100.00% | 66.16% | 79.63% | 97.65% | 87.76% | 0.02441 |
+| Tabular ResNet | 96.98% | 96.73% | 68.04% | 79.89% | 97.70% | 87.79% | 0.02441 |
+| FT-Transformer | 97.00% | 99.30% | 66.51% | 79.66% | 97.75% | 88.04% | 0.02413 |
 | Logistic Regression | 95.87% | 87.14% | 62.32% | 72.67% | 96.19% | 81.89% | 0.03284 |
 | Majority baseline | 91.18% | 0.00% | 0.00% | 0.00% | 50.00% | 8.82% | 0.08820 |
 
 Confusion matrix có thứ tự nhãn [0,1], hàng thật/cột dự đoán:
 
 - MLP: TN=17533, FP=0, FN=574, TP=1122.
+- Tabular ResNet: TN=17494, FP=39, FN=542, TP=1154.
+- FT-Transformer: TN=17525, FP=8, FN=568, TP=1128.
 - Logistic Regression: TN=17377, FP=156, FN=639, TP=1057.
 - Majority baseline: TN=17533, FP=0, FN=1696, TP=0.
 

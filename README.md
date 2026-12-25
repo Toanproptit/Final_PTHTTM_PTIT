@@ -81,14 +81,21 @@ Chạy lại mọi thực nghiệm bằng một lệnh (vẫn cần chạy pytes
 
 `--skip-rl` giữ kết quả RL hiện có khi chỉ thay pipeline phân loại/QA. Thực nghiệm hoàn tất rồi mới khởi động/restart server để nạp model mới; không ghi đè model đang dùng giữa các request.
 
+### Notebook thực nghiệm deep learning
+
+Mở [diabetes_experiments.ipynb](diabetes_experiments.ipynb) bằng VS Code với extension Jupyter để xem bảng và biểu đồ đã lưu. Để chạy lại các ô, chọn kernel `.venv` và bấm **Run All**. Nếu VS Code yêu cầu kernel, cài bằng `.\.venv\Scripts\python.exe -m pip install ipykernel`. Đặt `RETRAIN = True` trong notebook hoặc chạy `.\.venv\Scripts\python.exe -m diabetes_demo.train --source csv` để huấn luyện lại.
+
+Nếu stack Docker đang chạy, dùng `docker compose up -d --no-deps --build backend` sau khi tạo artifact để cập nhật tab **Thực nghiệm**.
+
 Frontend React source nằm trong `frontend/`; bundle đã build nằm trong `web/` để FastAPI phục vụ trực tiếp. Khi chỉnh source React, chạy `npm.cmd install` rồi `npm.cmd run build`. Node.js không cần để mở bản demo đã build. Khi server đang mở, `python scripts/smoke_http.py` kiểm tra HTTP/API/ảnh thật và lưu `artifacts/http_smoke.json`; script dùng hồ sơ giả định và tạo hai mục lịch sử demo.
 
 ## Chức năng và kết quả đã chạy
 
 - 6 mục: Tổng quan, Dự đoán nghiên cứu, Kho tri thức, LLM Agent, Workflow, Thực nghiệm.
 - Dự đoán dùng 8 trường, one-hot thành vector 15 chiều; PyTorch MLP và Logistic Regression được nạp từ artifact.
+- Phần thực nghiệm so sánh MLP, Tabular ResNet và FT-Transformer với Logistic Regression và Majority Baseline trên cùng các tập dữ liệu.
 - 96.146 dòng sau bỏ trùng theo 8 X + y; 91 nhóm X có nhãn mâu thuẫn được giữ trong cùng tập. Train/validation/test = 57.688/19.229/19.229.
-- MLP test: Accuracy 97,01%, **Recall 66,16%**, F1 79,63%, ROC-AUC 97,65%. Majority baseline đã đạt Accuracy 91,18% nhưng Recall 0%; phải đọc nhiều chỉ số.
+- Trên tập test, Tabular ResNet đạt Recall 68,04% và F1 79,89%, cao nhất trong lần so sánh này. FT-Transformer đạt ROC-AUC cao nhất (97,75%). Majority Baseline đạt Accuracy 91,18% với Recall 0%, cho thấy cần đọc nhiều chỉ số.
 - RL đánh giá riêng, không cập nhật Q-table/khám phá. Trên 5 seed, RL và rule có reward gần nhau; không có bằng chứng RL luôn tốt hơn.
 - Hỏi đáp tri thức cơ bản vẫn dùng retrieval-based QA với 5 tài liệu và nguồn, không gọi LLM. Tab LLM Agent là demo tùy chọn qua OpenRouter; cần cấu hình key/model. Bộ retrieval hiện có 14 câu do tác giả soạn: Hit@1 10/11, Hit@3 11/11, từ chối đúng 3/3 câu ngoài phạm vi; bộ này nhỏ và không độc lập với người biên soạn KB.
 - SQLite lưu lịch sử/trace cục bộ trong `runtime/`; nút xóa lịch sử ở Workflow. Dữ liệu test dùng database tạm riêng.
@@ -107,7 +114,7 @@ ASIGNMENT-AGENT_02/
 ├── index.html                       # Demo thương mại JavaScript ban đầu
 ├── diabetes_demo/
 │   ├── paths.py / schema.py          # Đường dẫn và hợp đồng dữ liệu
-│   ├── data.py / model.py / train.py # Kaggle -> preprocessing -> MLP/baseline
+│   ├── data.py / model.py / train.py # Kaggle -> preprocessing -> 3 mạng deep learning và 2 baseline
 │   ├── agents.py / knowledge.py     # Agent chuyên trách
 │   ├── orchestrator.py / storage.py # Workflow và SQLite
 │   ├── api.py                       # FastAPI + phục vụ UI
