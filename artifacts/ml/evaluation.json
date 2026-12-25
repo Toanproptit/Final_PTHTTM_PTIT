@@ -2,7 +2,7 @@
   "metadata": {
     "seed": 42,
     "dataset_sha256": "608a44d5619cd7ce7fdf97f6e8d3f754d1d0de72d7ff073122aa5654e1db7da8",
-    "generated_utc": "2026-11-02T17:06:08.047610+00:00",
+    "generated_utc": "2026-12-25T03:42:09.314840+00:00",
     "features": [
       "age",
       "gender",
@@ -32,6 +32,24 @@
       "categorical__smoking_history_never",
       "categorical__smoking_history_not current"
     ],
+    "inference_numeric_ranges": {
+      "age": {
+        "min": 0.08,
+        "max": 80.0
+      },
+      "bmi": {
+        "min": 10.08,
+        "max": 95.69
+      },
+      "hba1c_level": {
+        "min": 3.5,
+        "max": 9.0
+      },
+      "blood_glucose_level": {
+        "min": 80.0,
+        "max": 300.0
+      }
+    },
     "architecture": "15 -> 16 ReLU Dropout(0.1) -> 8 ReLU -> 1 logit",
     "optimizer": "Adam",
     "learning_rate": 0.001,
@@ -41,7 +59,46 @@
     "epochs_run": 90,
     "patience": 12,
     "best_epoch": 78,
-    "best_validation_loss": 0.08322224766016006,
+    "best_validation_loss": 0.08322225086643988,
+    "deep_learning_models": {
+      "MLP": {
+        "architecture": "15 -> 16 ReLU Dropout(0.1) -> 8 ReLU -> 1 logit",
+        "parameters": 401,
+        "checkpoint": "mlp.pt",
+        "constructor_args": {
+          "input_dim": 15
+        },
+        "epochs_run": 90,
+        "best_epoch": 78,
+        "best_validation_loss": 0.08322225086643988
+      },
+      "Tabular ResNet": {
+        "architecture": "Projection -> two residual blocks, width 32 -> 1 logit",
+        "parameters": 9121,
+        "checkpoint": "tabular_resnet.pt",
+        "constructor_args": {
+          "input_dim": 15
+        },
+        "epochs_run": 35,
+        "best_epoch": 23,
+        "best_validation_loss": 0.08274004026186547
+      },
+      "FT-Transformer": {
+        "architecture": "Feature tokens and CLS -> two attention blocks, width 16 -> 1 logit",
+        "parameters": 4881,
+        "checkpoint": "ft_transformer.pt",
+        "constructor_args": {
+          "numeric_count": 6,
+          "categorical_sizes": [
+            3,
+            6
+          ]
+        },
+        "epochs_run": 45,
+        "best_epoch": 33,
+        "best_validation_loss": 0.0820280177878778
+      }
+    },
     "threshold": 0.5,
     "preprocessing": "numeric/binary median+StandardScaler; gender/smoking one-hot; fit train only",
     "split_strategy": "deduplicate selected 8 X + y; StratifiedGroupKFold 5 outer / 4 inner; group = all selected X",
@@ -131,24 +188,10 @@
       "pandas": "2.3.3",
       "scikit-learn": "1.9.1"
     },
-    "inference_numeric_ranges": {
-      "age": {
-        "min": 0.08,
-        "max": 80.0
-      },
-      "bmi": {
-        "min": 10.08,
-        "max": 95.69
-      },
-      "hba1c_level": {
-        "min": 3.5,
-        "max": 9.0
-      },
-      "blood_glucose_level": {
-        "min": 80.0,
-        "max": 300.0
-      }
-    }
+    "data_source": "csv",
+    "dataset_version_id": null,
+    "model_version": "mlp-20261225T034209Z-cbf3a587",
+    "model_artifact_sha256": "cbf3a587d7bda7649e1880cd6294480285f55d3de67128025d3565ab274ae4bb"
   },
   "metrics": {
     "MLP": {
@@ -168,6 +211,46 @@
         [
           574,
           1122
+        ]
+      ]
+    },
+    "Tabular ResNet": {
+      "accuracy": 0.9697852202402621,
+      "precision": 0.9673093042749371,
+      "recall": 0.6804245283018868,
+      "f1": 0.7988923502942195,
+      "roc_auc": 0.977029199116706,
+      "brier_score": 0.024409912526607513,
+      "average_precision": 0.8779472636441071,
+      "balanced_accuracy": 0.8391000757062962,
+      "confusion_matrix": [
+        [
+          17494,
+          39
+        ],
+        [
+          542,
+          1154
+        ]
+      ]
+    },
+    "FT-Transformer": {
+      "accuracy": 0.970045244162463,
+      "precision": 0.9929577464788732,
+      "recall": 0.6650943396226415,
+      "f1": 0.7966101694915254,
+      "roc_auc": 0.9775289642496253,
+      "brier_score": 0.02413235232234001,
+      "average_precision": 0.8804352479817923,
+      "balanced_accuracy": 0.832319028591906,
+      "confusion_matrix": [
+        [
+          17525,
+          8
+        ],
+        [
+          568,
+          1128
         ]
       ]
     },

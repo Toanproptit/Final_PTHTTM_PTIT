@@ -23,6 +23,8 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(file))
 
 def create_app(store_path: Path | None = None) -> FastAPI:
+
+    
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         application.state.orchestrator = OrchestratorAgent(DemoStore(store_path))

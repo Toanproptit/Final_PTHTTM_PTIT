@@ -27,8 +27,11 @@ def main() -> None:
              "| Tập | Số dòng | Nhãn 1 | Nhãn 0 |", "|---|---:|---:|---:|"]
     for name, split in meta["splits"].items():
         lines.append(f"| {name} | {split['rows']} | {split['positive']} | {split['negative']} |")
-    lines += ["", f"MLP `{meta['architecture']}`; best epoch {meta['best_epoch']}/{meta['epochs_run']}; batch {meta['batch_size']}; threshold {meta['threshold']}.", "",
-              "| Mô hình | Accuracy | Precision | Recall | F1 | ROC-AUC | AP | Brier |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    lines += ["", f"Batch {meta['batch_size']}, ngưỡng phân loại {meta['threshold']}.", ""]
+    for name, details in meta.get("deep_learning_models", {"MLP": meta}).items():
+        lines.append(f"- {name}: `{details['architecture']}`, checkpoint epoch {details['best_epoch']}/{details['epochs_run']}.")
+    lines += ["", "| Mô hình | Accuracy | Precision | Recall | F1 | ROC-AUC | AP | Brier |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for name, result in ml["metrics"].items():
         values = [f"{100 * result[key]:.2f}%" for key in ["accuracy", "precision", "recall", "f1", "roc_auc", "average_precision"]]
         lines.append(f"| {name} | " + " | ".join(values) + f" | {result['brier_score']:.5f} |")
