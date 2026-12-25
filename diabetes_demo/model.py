@@ -3,12 +3,18 @@ import torch
 from torch import nn
 
 class DiabetesMLP(nn.Module):
-    def __init__(self, input_dim: int = 15):
+    def __init__(self, input_dim: int = 15, hidden_dims: tuple[int, ...] = (16, 8)):
         super().__init__()
-        self.network = nn.Sequential(
-            nn.Linear(input_dim, 16), nn.ReLU(), nn.Dropout(0.1),
-            nn.Linear(16, 8), nn.ReLU(), nn.Linear(8, 1),
-        )
+        if not hidden_dims:
+            raise ValueError("DiabetesMLP requires at least one hidden layer.")
+        first_width, *remaining_widths = hidden_dims
+        layers: list[nn.Module] = [nn.Linear(input_dim, first_width), nn.ReLU(), nn.Dropout(0.1)]
+        previous_width = first_width
+        for width in remaining_widths:
+            layers.extend([nn.Linear(previous_width, width), nn.ReLU()])
+            previous_width = width
+        layers.append(nn.Linear(previous_width, 1))
+        self.network = nn.Sequential(*layers)
 
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         return self.network(inputs).squeeze(-1)
